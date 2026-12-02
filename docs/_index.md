@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "JSON-backed model translations for Laravel Go"
+githubUrl: https://github.com/spatie/laravel-translatable-go
 branch: main
 ---
