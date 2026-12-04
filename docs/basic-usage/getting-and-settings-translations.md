@@ -81,6 +81,17 @@ func dutchName(ctx context.Context, newsItem *NewsItem) (any, error) {
 
 Go does not intercept ordinary struct field access. Use `UsingLocale("nl")` to change the current locale of a translation view.
 
+PHP applications usually change the application locale for each request. In Go, pass the locale with the request context instead. `ForModel` uses the locale that `translatable.WithLocale` adds to the context, for example in a middleware:
+
+```go
+func SetLocale(r *web.Request, next web.Next) *web.Response {
+	locale := r.Header.Get("X-Locale")
+	return next(r.WithContext(translatable.WithLocale(r, locale)))
+}
+```
+
+An empty locale keeps the configured one, and `UsingLocale` still overrides the locale of a single view.
+
 ### Getting all translations
 
 You can get all translations for an attribute with `GetTranslations`:

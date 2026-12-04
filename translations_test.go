@@ -352,6 +352,28 @@ func TestListenerFailuresLeaveTheModelChanged(t *testing.T) {
 	equal(t, n.Name.V, map[string]any{"en": "Hello"})
 }
 
+func TestWithLocaleSetsTheCurrentLocaleOfModelViews(t *testing.T) {
+	client := newApp(t, translatable.New(), laraveltest.Env(map[string]string{"APP_LOCALE": "en"}))
+	n := NewsItem{Name: db.NewJSON[any](map[string]any{"en": "Hello", "nl": "Hallo"})}
+	ctx := translatable.WithLocale(client.Context(), "nl")
+	view := translatable.ForModel(ctx, &n)
+	equal(t, view.Locale(), "nl")
+	value, err := view.GetAttribute(ctx, "name")
+	check(t, err)
+	equal(t, value, "Hallo")
+	check(t, view.SetAttribute(ctx, "name", "Goedendag"))
+	equal(t, n.Name.V, map[string]any{"en": "Hello", "nl": "Goedendag"})
+	value, err = translatable.ForModel(ctx, &n).UsingLocale("en").GetAttribute(ctx, "name")
+	check(t, err)
+	equal(t, value, "Hello")
+	value, err = translatable.ForModel(translatable.WithLocale(ctx, "fr"), &n).GetAttribute(ctx, "name")
+	check(t, err)
+	equal(t, value, "Hello")
+	equal(t, translatable.ForModel(translatable.WithLocale(ctx, ""), &n).Locale(), "en")
+	equal(t, translatable.ForModel(client.Context(), &n).Locale(), "en")
+	equal(t, translatable.From(ctx).Locale, "en")
+}
+
 func ExampleTranslations_GetTranslation() {
 	n := NewsItem{Name: db.NewJSON[any](map[string]any{"en": "Hello", "nl": "Hallo"})}
 	view := translatable.For(&n, translatable.DefaultConfig())

@@ -61,10 +61,24 @@ func (p *Package) Register(app *laravel.Registrar) error {
 // From returns the configuration installed in ctx's Laravel application.
 func From(ctx context.Context) *Config { return laravel.ServicesOf[*Config](ctx) }
 
+type localeKey struct{}
+
+// WithLocale returns a copy of ctx whose ForModel views use locale as their
+// current locale, like changing the application locale for one PHP request.
+// Empty keeps the configured locale.
+func WithLocale(ctx context.Context, locale string) context.Context {
+	return context.WithValue(ctx, localeKey{}, locale)
+}
+
 // ForModel creates a translation view over an application model using the
-// current application's settings. Use For for an explicitly configured view.
+// current application's settings and the locale set by WithLocale.
+// Use For for an explicitly configured view.
 func ForModel(ctx context.Context, model Model) *Translations {
-	return For(model, *From(ctx))
+	cfg := *From(ctx)
+	if locale, ok := ctx.Value(localeKey{}).(string); ok && locale != "" {
+		cfg.Locale = locale
+	}
+	return For(model, cfg)
 }
 
 var _ laravel.Package = (*Package)(nil)
