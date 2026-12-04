@@ -352,6 +352,54 @@ func TestListenerFailuresLeaveTheModelChanged(t *testing.T) {
 	equal(t, n.Name.V, map[string]any{"en": "Hello"})
 }
 
+type NullableNewsItem struct {
+	ID   int64         `json:"id"`
+	Name *db.JSON[any] `json:"name"`
+}
+
+func (*NullableNewsItem) TableName() string                { return "nullable_news_items" }
+func (*NullableNewsItem) TranslatableAttributes() []string { return []string{"name"} }
+func (n *NullableNewsItem) TranslationAttribute(string) (any, error) {
+	if n.Name == nil {
+		return nil, nil
+	}
+	return n.Name.V, nil
+}
+func (n *NullableNewsItem) SetTranslationAttribute(_ string, value any) error {
+	if value == nil {
+		n.Name = nil
+		return nil
+	}
+	n.Name = &db.JSON[any]{V: value}
+	return nil
+}
+
+func TestNullableColumnsRoundTripSQLNull(t *testing.T) {
+	client := newApp(t, translatable.New(), laraveltest.Env(map[string]string{"DATABASE_URL": "sqlite::memory:"}), laraveltest.RefreshDatabase)
+	ctx := client.Context()
+	check(t, schema.Create(ctx, "nullable_news_items", func(table *schema.Blueprint) {
+		table.ID()
+		table.JSON("name").Nullable()
+	}))
+	result, err := db.Exec(ctx, "insert into nullable_news_items (name) values (null)")
+	check(t, err)
+	id, err := result.LastInsertId()
+	check(t, err)
+	loaded, err := model.Find[NullableNewsItem](ctx, id)
+	check(t, err)
+	view := translatable.For(&loaded, translatable.DefaultConfig())
+	value, err := view.GetAttribute(ctx, "name")
+	check(t, err)
+	equal(t, value, nil)
+	check(t, view.SetTranslation(ctx, "name", "en", "Hello"))
+	check(t, model.Save(ctx, &loaded))
+	check(t, view.ForgetTranslations(ctx, "name", true))
+	check(t, model.Save(ctx, &loaded))
+	null, err := db.SelectOne[bool](ctx, "select name is null from nullable_news_items where id = ?", id)
+	check(t, err)
+	equal(t, null, true)
+}
+
 func ExampleTranslations_GetTranslation() {
 	n := NewsItem{Name: db.NewJSON[any](map[string]any{"en": "Hello", "nl": "Hallo"})}
 	view := translatable.For(&n, translatable.DefaultConfig())

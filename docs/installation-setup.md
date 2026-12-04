@@ -80,6 +80,35 @@ Create the `news_items` table in your application's migrations with `table.ID()`
 
 The adapter receives base column names, even for nested paths such as `meta->description`. Use `map[string]any` for JSON objects and `[]any` for lists.
 
+### Nullable columns
+
+A `db.JSON[any]` field can't load a SQL `NULL`, and it saves a nil value as the JSON text `null`. Declare a nullable column as `*db.JSON[any]` and map nil to a nil pointer, so the model loads rows whose column is `NULL` and `ForgetTranslations(ctx, "name", true)` saves `NULL`, as the PHP package does:
+
+```go
+type NewsItem struct {
+	ID   int64         `json:"id"`
+	Name *db.JSON[any] `json:"name"`
+}
+
+func (n *NewsItem) TranslationAttribute(column string) (any, error) {
+	if n.Name == nil {
+		return nil, nil
+	}
+	return n.Name.V, nil
+}
+
+func (n *NewsItem) SetTranslationAttribute(column string, value any) error {
+	if value == nil {
+		n.Name = nil
+		return nil
+	}
+	n.Name = &db.JSON[any]{V: value}
+	return nil
+}
+```
+
+Create the column with `table.JSON("name").Nullable()`.
+
 ## Configuration
 
 The default locale and fallback come from `APP_LOCALE` and `APP_FALLBACK_LOCALE`, both English by default. Configuration callbacks override environment settings.
