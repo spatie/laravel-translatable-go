@@ -95,4 +95,4 @@ Pass `[]string{"en", "fr"}` instead of nil to get only those locales. `AllTransl
 
 ### Get locales that a model has
 
-Use `Locales()` to get all locales present on a model, or `TranslatedLocales("name")` for a single attribute. Go returns locales in alphabetical order.
+Use `Locales()` to get all locales present on a model, or `TranslatedLocales("name")` for a single attribute. Go returns locales in their stored order when your model exposes the column as JSON text, and in alphabetical order otherwise.

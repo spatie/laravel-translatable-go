@@ -2,6 +2,8 @@ package translatable_test
 
 import (
 	"context"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"reflect"
@@ -350,6 +352,96 @@ func TestListenerFailuresLeaveTheModelChanged(t *testing.T) {
 		t.Fatalf("got %v, want listener error", err)
 	}
 	equal(t, n.Name.V, map[string]any{"en": "Hello"})
+}
+
+type StoredNewsItem struct {
+	ID   int64                    `json:"id"`
+	Name *db.JSON[jsontext.Value] `json:"name"`
+	Meta *db.JSON[jsontext.Value] `json:"meta"`
+}
+
+func (*StoredNewsItem) TableName() string { return "stored_news_items" }
+func (*StoredNewsItem) TranslatableAttributes() []string {
+	return []string{"name", "meta->description"}
+}
+func (n *StoredNewsItem) field(column string) **db.JSON[jsontext.Value] {
+	if column == "meta" {
+		return &n.Meta
+	}
+	return &n.Name
+}
+func (n *StoredNewsItem) TranslationAttribute(column string) (any, error) {
+	if field := *n.field(column); field != nil {
+		return field.V, nil
+	}
+	return nil, nil
+}
+func (n *StoredNewsItem) SetTranslationAttribute(column string, value any) error {
+	if value == nil {
+		*n.field(column) = nil
+		return nil
+	}
+	text, ok := value.(jsontext.Value)
+	if !ok {
+		data, err := json.Marshal(value, json.Deterministic(true))
+		if err != nil {
+			return err
+		}
+		text = data
+	}
+	*n.field(column) = &db.JSON[jsontext.Value]{V: text}
+	return nil
+}
+
+func storedText(column *db.JSON[jsontext.Value]) string {
+	if column == nil {
+		return ""
+	}
+	return string(column.V)
+}
+
+func TestJSONTextAttributesKeepTheStoredLocaleOrder(t *testing.T) {
+	client := newApp(t, translatable.New(), laraveltest.Env(map[string]string{"DATABASE_URL": "sqlite::memory:"}), laraveltest.RefreshDatabase)
+	ctx := client.Context()
+	check(t, schema.Create(ctx, "stored_news_items", func(table *schema.Blueprint) {
+		table.ID()
+		table.JSON("name").Nullable()
+		table.JSON("meta").Nullable()
+	}))
+	_, err := db.Exec(ctx, "insert into stored_news_items (name, meta) values (?, ?)",
+		`{"en":"Gift card","ar":"بطاقة هدية"}`,
+		`{"sibling":"keep","description":{"fr":"Carte","en":"Card"}}`)
+	check(t, err)
+	n, err := model.Query[StoredNewsItem]().First(ctx)
+	check(t, err)
+	view := translatable.For(&n, translatable.Config{Locale: "en", FallbackLocale: "de", FallbackAny: true})
+	value, err := view.GetTranslation(ctx, "name", "fr", true)
+	check(t, err)
+	equal(t, value, "Gift card")
+	locales, err := view.TranslatedLocales("name")
+	check(t, err)
+	equal(t, locales, []string{"en", "ar"})
+	locales, err = view.Locales()
+	check(t, err)
+	equal(t, locales, []string{"en", "ar", "fr"})
+	check(t, view.SetTranslation(ctx, "name", "fr", "Carte cadeau"))
+	equal(t, storedText(n.Name), `{"en":"Gift card","ar":"بطاقة هدية","fr":"Carte cadeau"}`)
+	check(t, view.ForgetTranslation(ctx, "name", "en"))
+	equal(t, storedText(n.Name), `{"ar":"بطاقة هدية","fr":"Carte cadeau"}`)
+	check(t, view.SetTranslation(ctx, "meta->description", "ar", "بطاقة"))
+	equal(t, storedText(n.Meta), `{"sibling":"keep","description":{"fr":"Carte","en":"Card","ar":"بطاقة"}}`)
+	check(t, model.Save(ctx, &n))
+	stored, err := db.SelectOne[string](ctx, "select name from stored_news_items where id = ?", n.ID)
+	check(t, err)
+	equal(t, stored, `{"ar":"بطاقة هدية","fr":"Carte cadeau"}`)
+	check(t, view.ForgetTranslations(ctx, "name", true))
+	equal(t, n.Name, (*db.JSON[jsontext.Value])(nil))
+	check(t, view.SetTranslations(ctx, "name", map[string]any{"nl": "Kaart", "en": "Card"}))
+	equal(t, storedText(n.Name), `{"en":"Card","nl":"Kaart"}`)
+	n.Name.V = jsontext.Value(`{"en":`)
+	if _, err := view.GetTranslations("name", nil); !errors.Is(err, translatable.ErrInvalidTranslations) {
+		t.Fatal(err)
+	}
 }
 
 func ExampleTranslations_GetTranslation() {

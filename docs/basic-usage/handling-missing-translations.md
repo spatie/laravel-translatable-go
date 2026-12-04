@@ -23,7 +23,7 @@ If the fallback locale differs between models, define `TranslationFallbackLocale
 
 ### Falling back to any locale
 
-Set `cfg.FallbackAny = true` to return another translation when both the requested locale and selected fallback are missing. Go maps have no insertion order, so the lexically first allowed locale is selected. This differs deliberately from PHP's first-inserted locale.
+Set `cfg.FallbackAny = true` to return another translation when both the requested locale and selected fallback are missing. As in PHP, the first stored locale is selected when your model exposes the column as JSON text, as described in [keeping the stored locale order](../installation-setup.md#keeping-the-stored-locale-order). Go maps have no insertion order, so for other models the lexically first allowed locale is selected.
 
 ### Customize fallbacks
 

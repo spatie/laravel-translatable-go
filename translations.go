@@ -1,7 +1,9 @@
 package translatable
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -14,6 +16,9 @@ import (
 
 // Model exposes raw JSON columns, not localized presentation values.
 // Implement it on your own model, using db.JSON[any] or another JSON storage type.
+// Return a jsontext.Value holding the column's JSON text to keep the stored
+// locale order, as PHP does. SetTranslationAttribute then receives a
+// jsontext.Value that keeps that order.
 type Model interface {
 	TranslatableAttributes() []string
 	TranslationAttribute(column string) (any, error)
@@ -99,7 +104,7 @@ func (t *Translations) raw(key string) (any, error) {
 		return nil, err
 	}
 	parts := strings.Split(key, "->")
-	value, err := t.model.TranslationAttribute(parts[0])
+	value, err := t.attribute(parts[0])
 	if err != nil {
 		return nil, err
 	}
@@ -114,6 +119,81 @@ func (t *Translations) raw(key string) (any, error) {
 		value = object[part]
 	}
 	return value, nil
+}
+
+func (t *Translations) attribute(column string) (any, error) {
+	value, err := t.model.TranslationAttribute(column)
+	if err != nil {
+		return nil, err
+	}
+	text, ok := value.(jsontext.Value)
+	if !ok {
+		return value, nil
+	}
+	if len(text) == 0 {
+		return nil, nil
+	}
+	var decoded any
+	if err := json.Unmarshal(text, &decoded); err != nil {
+		return nil, fmt.Errorf("%w: %s: %w", ErrInvalidTranslations, column, err)
+	}
+	return decoded, nil
+}
+
+func (t *Translations) storedOrder(key string) ([]string, error) {
+	parts := strings.Split(key, "->")
+	value, err := t.model.TranslationAttribute(parts[0])
+	if err != nil {
+		return nil, err
+	}
+	text, ok := value.(jsontext.Value)
+	if !ok {
+		return nil, nil
+	}
+	for _, part := range parts[1:] {
+		var object map[string]jsontext.Value
+		if json.Unmarshal(text, &object) != nil {
+			return nil, nil
+		}
+		text = object[part]
+	}
+	return objectKeys(text), nil
+}
+
+func objectKeys(text jsontext.Value) []string {
+	decoder := jsontext.NewDecoder(bytes.NewReader(text))
+	if token, err := decoder.ReadToken(); err != nil || token.Kind() != '{' {
+		return nil
+	}
+	keys := []string{}
+	for decoder.PeekKind() != '}' {
+		token, err := decoder.ReadToken()
+		if err != nil {
+			return nil
+		}
+		keys = append(keys, token.String())
+		if err := decoder.SkipValue(); err != nil {
+			return nil
+		}
+	}
+	return keys
+}
+
+func (t *Translations) ordered(key string, values map[string]any) ([]string, bool, error) {
+	stored, err := t.storedOrder(key)
+	if err != nil {
+		return nil, false, err
+	}
+	if stored == nil {
+		return slices.Sorted(maps.Keys(values)), false, nil
+	}
+	result := make([]string, 0, len(values))
+	for _, locale := range stored {
+		if _, ok := values[locale]; ok {
+			result = append(result, locale)
+		}
+	}
+	return result, true, nil
 }
 
 func (t *Translations) allowed(value any) bool {
@@ -163,28 +243,42 @@ func (t *Translations) AllTranslations(locales []string) (map[string]any, error)
 	return result, nil
 }
 
-// TranslatedLocales returns sorted locales whose values pass read filtering.
+// TranslatedLocales returns locales whose values pass read filtering, in stored
+// order for JSON text attributes and sorted otherwise.
 func (t *Translations) TranslatedLocales(key string) ([]string, error) {
 	values, err := t.GetTranslations(key, nil)
 	if err != nil {
 		return nil, err
 	}
-	return slices.Sorted(maps.Keys(values)), nil
+	locales, _, err := t.ordered(key, values)
+	return locales, err
 }
 
-// Locales returns the sorted union of translated locales across all attributes.
+// Locales returns the union of translated locales across all attributes, in
+// first stored order when an attribute is JSON text and sorted otherwise.
 func (t *Translations) Locales() ([]string, error) {
-	all := map[string]bool{}
+	var all []string
+	sorted := true
 	for _, key := range t.Attributes() {
-		locales, err := t.TranslatedLocales(key)
+		values, err := t.GetTranslations(key, nil)
 		if err != nil {
 			return nil, err
 		}
+		locales, stored, err := t.ordered(key, values)
+		if err != nil {
+			return nil, err
+		}
+		sorted = sorted && !stored
 		for _, locale := range locales {
-			all[locale] = true
+			if !slices.Contains(all, locale) {
+				all = append(all, locale)
+			}
 		}
 	}
-	return slices.Sorted(maps.Keys(all)), nil
+	if sorted {
+		slices.Sort(all)
+	}
+	return all, nil
 }
 
 // HasTranslation checks the exact locale, never fallback. Null is never present.
@@ -200,7 +294,8 @@ func (t *Translations) HasTranslation(key, locale string) (bool, error) {
 }
 
 // GetTranslation reads an explicit locale and optionally falls back. FallbackAny
-// chooses the lexically first allowed locale, because Go maps have no insertion order.
+// chooses the first stored locale of a JSON text attribute, and otherwise the
+// lexically first allowed locale, because Go maps have no insertion order.
 func (t *Translations) GetTranslation(ctx context.Context, key, locale string, fallback bool) (any, error) {
 	values, err := t.GetTranslations(key, nil)
 	if err != nil {
@@ -215,12 +310,18 @@ func (t *Translations) GetTranslation(ctx context.Context, key, locale string, f
 		if _, exists := values[fallbackLocale]; exists {
 			selected = fallbackLocale
 		} else if t.config.FallbackAny && len(values) > 0 {
-			selected = slices.Sorted(maps.Keys(values))[0]
+			locales, _, err := t.ordered(key, values)
+			if err != nil {
+				return nil, err
+			}
+			if len(locales) > 0 {
+				selected = locales[0]
+			}
 		}
 	}
 	value := values[selected]
 	base, _, _ := strings.Cut(key, "->")
-	raw, err := t.model.TranslationAttribute(base)
+	raw, err := t.attribute(base)
 	if err != nil {
 		return nil, err
 	}
@@ -309,7 +410,8 @@ func (t *Translations) SetTranslations(ctx context.Context, key string, values m
 	return nil
 }
 
-// ForgetTranslation removes a locale and replays setters/events for retained locales.
+// ForgetTranslation removes a locale and replays setters/events for retained
+// locales, in the same order as TranslatedLocales.
 func (t *Translations) ForgetTranslation(ctx context.Context, key, locale string) error {
 	if err := ctx.Err(); err != nil {
 		return err
@@ -319,10 +421,19 @@ func (t *Translations) ForgetTranslation(ctx context.Context, key, locale string
 		return err
 	}
 	delete(values, locale)
+	locales, _, err := t.ordered(key, values)
+	if err != nil {
+		return err
+	}
 	if err := t.write(key, map[string]any{}); err != nil {
 		return err
 	}
-	return t.SetTranslations(ctx, key, values)
+	for _, locale := range locales {
+		if err := t.SetTranslation(ctx, key, locale, values[locale]); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // ForgetTranslations clears the filtered locales, optionally writing JSON null.
@@ -365,20 +476,75 @@ func (t *Translations) ReplaceTranslations(ctx context.Context, key string, valu
 
 func (t *Translations) write(key string, value any) error {
 	base, nested, _ := strings.Cut(key, "->")
-	if nested == "" {
-		return t.model.SetTranslationAttribute(base, value)
-	}
-	raw, err := t.model.TranslationAttribute(base)
+	current, err := t.model.TranslationAttribute(base)
 	if err != nil {
 		return err
 	}
-	object, _ := raw.(map[string]any)
-	object = maps.Clone(object)
-	if object == nil {
-		object = map[string]any{}
+	text, isText := current.(jsontext.Value)
+	if nested != "" {
+		raw, err := t.attribute(base)
+		if err != nil {
+			return err
+		}
+		object, _ := raw.(map[string]any)
+		object = maps.Clone(object)
+		if object == nil {
+			object = map[string]any{}
+		}
+		writePath(object, nested, value)
+		value = object
 	}
-	writePath(object, nested, value)
-	return t.model.SetTranslationAttribute(base, object)
+	if isText && value != nil {
+		encoded, err := encodeInOrder(value, text)
+		if err != nil {
+			return err
+		}
+		return t.model.SetTranslationAttribute(base, encoded)
+	}
+	return t.model.SetTranslationAttribute(base, value)
+}
+
+func encodeInOrder(value any, previous jsontext.Value) (jsontext.Value, error) {
+	object, ok := value.(map[string]any)
+	if !ok {
+		return json.Marshal(value, json.Deterministic(true))
+	}
+	var children map[string]jsontext.Value
+	if json.Unmarshal(previous, &children) != nil {
+		children = nil
+	}
+	keys := []string{}
+	for _, key := range objectKeys(previous) {
+		if _, ok := object[key]; ok {
+			keys = append(keys, key)
+		}
+	}
+	for _, key := range slices.Sorted(maps.Keys(object)) {
+		if !slices.Contains(keys, key) {
+			keys = append(keys, key)
+		}
+	}
+	var buffer bytes.Buffer
+	encoder := jsontext.NewEncoder(&buffer)
+	if err := encoder.WriteToken(jsontext.BeginObject); err != nil {
+		return nil, err
+	}
+	for _, key := range keys {
+		child, err := encodeInOrder(object[key], children[key])
+		if err != nil {
+			return nil, err
+		}
+		if err := encoder.WriteToken(jsontext.String(key)); err != nil {
+			return nil, err
+		}
+		if err := encoder.WriteValue(child); err != nil {
+			return nil, err
+		}
+	}
+	if err := encoder.WriteToken(jsontext.EndObject); err != nil {
+		return nil, err
+	}
+	return bytes.TrimSuffix(buffer.Bytes(), []byte("\n")), nil
 }
 
 func writePath(object map[string]any, key string, value any) {

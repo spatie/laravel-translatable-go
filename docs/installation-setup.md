@@ -80,6 +80,43 @@ Create the `news_items` table in your application's migrations with `table.ID()`
 
 The adapter receives base column names, even for nested paths such as `meta->description`. Use `map[string]any` for JSON objects and `[]any` for lists.
 
+### Keeping the stored locale order
+
+PHP keeps the locales of a translation in the order they are stored. To get the same order for `FallbackAny`, `TranslatedLocales` and `Locales`, and to keep it when writing, store the column as JSON text with `jsontext.Value` from `encoding/json/jsontext`. `SetTranslationAttribute` then receives a `jsontext.Value` for columns that already hold one, and a decoded value otherwise:
+
+```go
+type NewsItem struct {
+	ID   int64                     `json:"id"`
+	Name *db.JSON[jsontext.Value] `json:"name"`
+}
+
+func (n *NewsItem) TranslationAttribute(column string) (any, error) {
+	if n.Name == nil {
+		return nil, nil
+	}
+	return n.Name.V, nil
+}
+
+func (n *NewsItem) SetTranslationAttribute(column string, value any) error {
+	if value == nil {
+		n.Name = nil
+		return nil
+	}
+	text, ok := value.(jsontext.Value)
+	if !ok {
+		data, err := json.Marshal(value, json.Deterministic(true))
+		if err != nil {
+			return err
+		}
+		text = data
+	}
+	n.Name = &db.JSON[jsontext.Value]{V: text}
+	return nil
+}
+```
+
+New locales are added after the stored ones. MySQL and PostgreSQL's `jsonb` reorder object keys when they store them, so there PHP and Go both read the order of the database.
+
 ## Configuration
 
 The default locale and fallback come from `APP_LOCALE` and `APP_FALLBACK_LOCALE`, both English by default. Configuration callbacks override environment settings.
