@@ -1,0 +1,11 @@
+{
+    "require": {
+        "php": "^8.4",
+        "illuminate/config": "^12.0",
+        "illuminate/events": "^12.0",
+        "spatie/laravel-translatable": "^6.15"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

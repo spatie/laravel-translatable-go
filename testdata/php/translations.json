@@ -1,0 +1,2887 @@
+{
+    "writes": {
+        "locales": {
+            "column": "name",
+            "raw": "{\"en\":\"Gift card\",\"ar\":\"بطاقة هدية\"}"
+        },
+        "special_characters": {
+            "column": "name",
+            "raw": "{\"en\":\"Tom & Jerry <b>\\\"quoted\\\"</b> a/b \\\\ 🎁\\nسطر\"}"
+        },
+        "empty_string": {
+            "column": "name",
+            "raw": "{\"ar\":\"\"}"
+        },
+        "null_value": {
+            "column": "name",
+            "raw": "{\"en\":null}"
+        },
+        "list_value": {
+            "column": "name",
+            "raw": "{\"en\":[\"a\",\"b\"]}"
+        },
+        "map_value": {
+            "column": "name",
+            "raw": "{\"en\":\"Gift card\",\"ar\":\"بطاقة هدية\"}"
+        },
+        "cleared": {
+            "column": "name",
+            "raw": "[]"
+        },
+        "forgotten": {
+            "column": "name",
+            "raw": "[]"
+        },
+        "forgotten_as_null": {
+            "column": "name",
+            "raw": null
+        },
+        "replaced": {
+            "column": "name",
+            "raw": "{\"ar\":\"بطاقة هدية\"}"
+        },
+        "nested": {
+            "column": "meta",
+            "raw": "{\"sibling\":\"keep\",\"description\":{\"ar\":\"\\u0628\\u0637\\u0627\\u0642\\u0629 \\u0647\\u062f\\u064a\\u0629\"}}"
+        }
+    },
+    "reads": {
+        "mysql_normalized": {
+            "column": "name",
+            "raw": "{\"ar\": \"بطاقة هدية\", \"en\": \"Gift card\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "ar": "بطاقة هدية",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "mysql_empty_arabic": {
+            "column": "name",
+            "raw": "{\"ar\": \"\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": ""
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "mysql_empty_arabic_with_english": {
+            "column": "name",
+            "raw": "{\"ar\": \"\", \"en\": \"Gift card\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": "",
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "ar",
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": "Gift card"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "mysql_null_english": {
+            "column": "name",
+            "raw": "{\"en\": null}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": null
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "sql_null": {
+            "column": "name",
+            "raw": null,
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "legacy_escaped": {
+            "column": "name",
+            "raw": "{\"en\":\"a\\/b\",\"ar\":\"\\u0628\\u0637\\u0627\\u0642\\u0629 \\u0647\\u062f\\u064a\\u0629\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": "a/b",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "a/b",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": "a/b",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "a/b",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "a/b",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": "a/b",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "a/b",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": "a/b",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "a/b",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": "a/b",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "a/b",
+                            "without_fallback": "a/b",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "empty_array": {
+            "column": "name",
+            "raw": "[]",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "empty_object": {
+            "column": "name",
+            "raw": "{}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "numeric": {
+            "column": "name",
+            "raw": "{\"en\": 10, \"ar\": 0}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": 10,
+                        "ar": 0
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": 10,
+                            "without_fallback": 10,
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": 0,
+                            "without_fallback": 0,
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": 10,
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": 10,
+                        "ar": 0
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": 10,
+                            "without_fallback": 10,
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": 0,
+                            "without_fallback": 0,
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": 10,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": 10,
+                        "ar": 0
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": 10,
+                            "without_fallback": 10,
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": 0,
+                            "without_fallback": 0,
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": 10,
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": 10,
+                        "ar": 0
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": 10,
+                            "without_fallback": 10,
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": 0,
+                            "without_fallback": 0,
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": 10,
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": 10,
+                        "ar": 0
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": 10,
+                            "without_fallback": 10,
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": 0,
+                            "without_fallback": 0,
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": 0,
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_locales": {
+            "column": "name",
+            "raw": "{\"en\":\"Gift card\",\"ar\":\"بطاقة هدية\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_special_characters": {
+            "column": "name",
+            "raw": "{\"en\":\"Tom & Jerry <b>\\\"quoted\\\"</b> a/b \\\\ 🎁\\nسطر\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر"
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "without_fallback": "Tom & Jerry <b>\"quoted\"</b> a/b \\ 🎁\nسطر",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_empty_string": {
+            "column": "name",
+            "raw": "{\"ar\":\"\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": ""
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_null_value": {
+            "column": "name",
+            "raw": "{\"en\":null}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": null
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_list_value": {
+            "column": "name",
+            "raw": "{\"en\":[\"a\",\"b\"]}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    "locales": [
+                        "en"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "without_fallback": [
+                                "a",
+                                "b"
+                            ],
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_map_value": {
+            "column": "name",
+            "raw": "{\"en\":\"Gift card\",\"ar\":\"بطاقة هدية\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "en": "Gift card",
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "en",
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "Gift card",
+                            "without_fallback": "Gift card",
+                            "has": true
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_cleared": {
+            "column": "name",
+            "raw": "[]",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_forgotten": {
+            "column": "name",
+            "raw": "[]",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_forgotten_as_null": {
+            "column": "name",
+            "raw": null,
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {},
+                    "locales": [],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_replaced": {
+            "column": "name",
+            "raw": "{\"ar\":\"بطاقة هدية\"}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        },
+        "written_nested": {
+            "column": "meta",
+            "raw": "{\"sibling\":\"keep\",\"description\":{\"ar\":\"\\u0628\\u0637\\u0627\\u0642\\u0629 \\u0647\\u062f\\u064a\\u0629\"}}",
+            "cases": [
+                {
+                    "settings": {},
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_null": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": null,
+                            "without_fallback": null,
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "allow_empty_string": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "de",
+                        "fallback_any": true
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                },
+                {
+                    "settings": {
+                        "fallback_locale": "ar"
+                    },
+                    "translations": {
+                        "ar": "بطاقة هدية"
+                    },
+                    "locales": [
+                        "ar"
+                    ],
+                    "reads": {
+                        "en": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        },
+                        "ar": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "بطاقة هدية",
+                            "has": true
+                        },
+                        "fr": {
+                            "with_fallback": "بطاقة هدية",
+                            "without_fallback": "",
+                            "has": false
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
