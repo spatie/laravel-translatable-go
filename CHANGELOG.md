@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2
+
+- Document nullable JSON column adapters and verify SQL NULL round trips.
+- Read the current locale from the request context with `WithLocale`.
+- Preserve stored locale order for JSON text attributes when reading, writing, and choosing a fallback.
+- Test shared JSON columns against the PHP package, including live round trips.
+
 ## v0.1.1
 
 - Add `ForModel(ctx, model)` to create translation views with application-scoped settings.
