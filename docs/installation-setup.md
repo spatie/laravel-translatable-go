@@ -6,7 +6,7 @@ weight: 4
 You can install the package with Go modules:
 
 ```sh
-go get github.com/spatie/laravel-translatable-go@v0.1.1
+go get github.com/spatie/laravel-translatable-go@v0.1.3
 ```
 
 Add the package explicitly in `bootstrap/app.go`:
